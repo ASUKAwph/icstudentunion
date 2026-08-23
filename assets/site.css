@@ -663,6 +663,17 @@ h1, h2, h3, p { margin-top: 0; }
   line-height: 1.62;
 }
 
+.join-note,
+.join-info .join-note,
+.org-join-mini p.join-note,
+.qr-box .join-note {
+  margin: 7px 0 0;
+  color: var(--red);
+  font-size: 0.88rem;
+  font-weight: 900;
+  line-height: 1.45;
+}
+
 .join-tags {
   display: flex;
   flex-wrap: wrap;
