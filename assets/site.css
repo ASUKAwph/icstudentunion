@@ -1820,23 +1820,22 @@ footer {
   }
 
   .site-nav {
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
     padding: 10px 0;
   }
 
   .brand {
-    flex: 0 0 auto;
-    max-width: 34vw;
+    max-width: 100%;
     gap: 8px;
     padding: 5px 8px 5px 5px;
     overflow: hidden;
   }
 
   .brand img {
-    width: min(34vw, 150px);
-    height: 32px;
+    width: min(76vw, 260px);
+    height: 38px;
   }
 
   .brand span {
@@ -1886,8 +1885,7 @@ footer {
   }
 
   .identity-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    grid-template-columns: 1fr;
   }
 
   .identity-card small {
@@ -1901,7 +1899,7 @@ footer {
   .portal-grid {
     width: min(100% - 28px, 1180px);
     margin-top: -18px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 10px;
   }
 
@@ -2053,61 +2051,62 @@ footer {
   }
 
   .join-org-card {
-    grid-template-columns: 78px minmax(0, 1fr);
-    gap: 9px;
-    padding: 10px;
-    min-height: 0;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+    padding: 14px;
   }
 
   .org-join-mini {
-    grid-template-columns: 78px minmax(0, 1fr);
-    gap: 9px;
-    padding: 10px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+    padding: 14px;
   }
 
   .org-join-mini img,
   .org-mini-placeholder {
-    width: 78px;
-    justify-self: start;
+    width: min(58vw, 156px);
+    justify-self: center;
   }
 
   .join-qr,
   .join-placeholder {
-    width: 78px;
-    justify-self: start;
+    width: min(58vw, 156px);
+    justify-self: center;
   }
 
   .join-info,
   .org-join-mini > div {
-    text-align: left;
+    text-align: center;
   }
 
   .join-info h3,
   .org-join-mini h3 {
-    font-size: 1rem;
+    font-size: 1.12rem;
   }
 
   .join-info strong,
   .org-join-mini strong {
-    min-height: 28px;
-    padding: 4px 8px;
-    font-size: 0.86rem;
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 1rem;
   }
 
   .join-info p,
   .org-join-mini p {
-    margin-top: 5px;
-    margin-bottom: 5px;
-    font-size: 0.78rem;
-    line-height: 1.42;
+    margin-top: 6px;
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
   }
 
   .join-note,
   .join-info .join-note,
   .org-join-mini p.join-note,
   .qr-box .join-note {
-    font-size: 0.78rem;
-    line-height: 1.34;
+    font-size: 0.86rem;
+    line-height: 1.45;
   }
 
   .join-info strong,
@@ -2117,7 +2116,7 @@ footer {
   }
 
   .join-tags {
-    justify-content: flex-start;
+    justify-content: center;
     gap: 5px;
   }
 
@@ -2128,9 +2127,9 @@ footer {
   }
 
   .sub-join:not(.org-sub-join):not(.team-sub-join) {
-    grid-template-columns: minmax(0, 1fr) 116px;
-    gap: 12px;
-    align-items: center;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
   }
 
   .sub-join:not(.org-sub-join):not(.team-sub-join) h2 {
@@ -2148,8 +2147,9 @@ footer {
   }
 
   .sub-join:not(.org-sub-join):not(.team-sub-join) .qr-box.compact {
-    max-width: 116px;
-    padding: 8px;
+    max-width: 230px;
+    padding: 12px;
+    justify-self: center;
   }
 
   .qr-box p {
@@ -2163,22 +2163,24 @@ footer {
   }
 
   .team-join-card {
-    grid-template-columns: 82px minmax(0, 1fr);
-    gap: 9px;
-    padding: 10px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 14px;
   }
 
   .team-join-card img {
-    width: 82px;
-    justify-self: start;
+    width: min(58vw, 156px);
+    justify-self: center;
   }
 
   .team-join-mini-list .org-join-mini {
-    grid-template-columns: 82px minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
 
   .team-join-mini-list .org-join-mini img {
-    width: 82px;
+    width: min(58vw, 156px);
   }
 
   .qr-box.compact {
@@ -2188,12 +2190,12 @@ footer {
   }
 
   .nav-links {
-    flex: 1 1 auto;
-    width: auto;
+    flex: none;
+    width: 100%;
     max-width: none;
     min-width: 0;
     margin-left: 0;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     overflow-x: auto;
     border-radius: 8px;
     gap: 5px;
@@ -2202,10 +2204,10 @@ footer {
   }
 
   .nav-links a {
-    flex: 0 0 auto;
+    flex: 1 1 calc(50% - 6px);
     min-height: 32px;
-    padding: 6px 7px;
-    font-size: 0.74rem;
+    padding: 7px 8px;
+    font-size: 0.78rem;
   }
 
   .nav-links a:last-child:nth-child(odd) {
@@ -2230,8 +2232,8 @@ footer {
   .org-mini-placeholder,
   .team-join-card img,
   .team-join-mini-list .org-join-mini img {
-    width: 70px;
-    justify-self: start;
+    width: min(62vw, 142px);
+    justify-self: center;
   }
 
   .qr-box.compact {
