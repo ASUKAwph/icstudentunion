@@ -1845,14 +1845,43 @@ footer {
   }
 
   .identity-card {
-    min-height: 154px;
-    padding: 20px;
+    min-height: 126px;
+    padding: 16px;
+  }
+
+  .identity-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .identity-card small {
+    font-size: 0.72rem;
+  }
+
+  .identity-card strong {
+    font-size: 1.48rem;
   }
 
   .portal-grid {
     width: min(100% - 28px, 1180px);
     margin-top: -18px;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .portal-card {
+    min-height: 112px;
+    padding: 14px;
+  }
+
+  .portal-card strong {
+    margin: 7px 0 5px;
+    font-size: 1.08rem;
+  }
+
+  .portal-card p {
+    font-size: 0.82rem;
+    line-height: 1.48;
   }
 
   .hero-inner {
@@ -1878,13 +1907,17 @@ footer {
     flex-wrap: wrap;
     overflow-x: visible;
     border-radius: 8px;
+    gap: 6px;
+    padding: 6px;
   }
 
   .quick-dept-nav a {
-    flex: 1 1 100%;
+    flex: 1 1 calc(50% - 6px);
     min-height: 36px;
-    padding: 8px 12px;
-    font-size: 0.88rem;
+    padding: 7px 9px;
+    font-size: 0.8rem;
+    white-space: normal;
+    line-height: 1.28;
   }
 
   .department-detail {
@@ -1972,32 +2005,51 @@ footer {
   }
 
   .join-org-card {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 10px;
     padding: 14px;
+    min-height: 148px;
   }
 
   .org-join-mini {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 10px;
     padding: 14px;
   }
 
   .org-join-mini img,
   .org-mini-placeholder {
-    width: 132px;
-    justify-self: center;
+    width: 86px;
+    justify-self: start;
   }
 
   .join-qr,
   .join-placeholder {
-    width: 132px;
-    justify-self: center;
+    width: 86px;
+    justify-self: start;
   }
 
   .join-info,
   .org-join-mini > div {
-    text-align: center;
+    text-align: left;
+  }
+
+  .join-info h3,
+  .org-join-mini h3 {
+    font-size: 1.06rem;
+  }
+
+  .join-info strong,
+  .org-join-mini strong {
+    min-height: 30px;
+    padding: 5px 9px;
+    font-size: 0.92rem;
+  }
+
+  .join-info p,
+  .org-join-mini p {
+    font-size: 0.82rem;
+    line-height: 1.48;
   }
 
   .join-info strong,
@@ -2007,7 +2059,14 @@ footer {
   }
 
   .join-tags {
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+
+  .join-tags span {
+    min-height: 24px;
+    padding: 4px 7px;
+    font-size: 0.72rem;
   }
 
   .team-carousel .carousel-track {
@@ -2015,28 +2074,28 @@ footer {
   }
 
   .team-join-card {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px;
     padding: 14px;
   }
 
   .team-join-card img {
-    width: 132px;
-    justify-self: center;
+    width: 92px;
+    justify-self: start;
   }
 
   .team-join-mini-list .org-join-mini {
-    grid-template-columns: 1fr;
+    grid-template-columns: 92px minmax(0, 1fr);
   }
 
   .team-join-mini-list .org-join-mini img {
-    width: 132px;
+    width: 92px;
   }
 
   .qr-box.compact {
     width: 100%;
-    max-width: 280px;
-    justify-self: center;
+    max-width: 230px;
+    justify-self: start;
   }
 
   .nav-links {
@@ -2048,13 +2107,55 @@ footer {
   }
 
   .nav-links a {
-    flex: 1 1 calc(50% - 6px);
-    min-height: 36px;
-    padding: 8px 10px;
-    font-size: 0.86rem;
+    flex: 1 1 calc(33.333% - 6px);
+    min-height: 34px;
+    padding: 7px 8px;
+    font-size: 0.8rem;
   }
 
   .nav-links a:last-child:nth-child(odd) {
-    flex-basis: 100%;
+    flex-basis: calc(33.333% - 6px);
+  }
+}
+
+@media (max-width: 340px) {
+  .identity-actions,
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-dept-nav a,
+  .nav-links a {
+    flex-basis: calc(50% - 6px);
+  }
+
+  .join-org-card,
+  .org-join-mini,
+  .team-join-card,
+  .team-join-mini-list .org-join-mini {
+    grid-template-columns: 1fr;
+  }
+
+  .join-qr,
+  .join-placeholder,
+  .org-join-mini img,
+  .org-mini-placeholder,
+  .team-join-card img,
+  .team-join-mini-list .org-join-mini img {
+    width: 124px;
+    justify-self: center;
+  }
+
+  .join-info,
+  .org-join-mini > div {
+    text-align: center;
+  }
+
+  .join-tags {
+    justify-content: center;
+  }
+
+  .qr-box.compact {
+    justify-self: center;
   }
 }
