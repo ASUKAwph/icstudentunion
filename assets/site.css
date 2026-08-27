@@ -18,6 +18,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+  overflow-x: hidden;
 }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
@@ -1684,6 +1685,12 @@ footer {
     flex-direction: column;
   }
 
+  .identity-hero {
+    display: block;
+    min-height: auto;
+    padding-bottom: 32px;
+  }
+
   .identity-actions {
     grid-template-columns: 1fr;
   }
@@ -1693,10 +1700,16 @@ footer {
   }
 
   .hero-inner {
-    padding-bottom: 420px;
+    padding-bottom: 48px;
   }
 
   .portal-grid {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: min(1180px, calc(100% - 36px));
+    margin: -8px auto 8px;
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1775,6 +1788,11 @@ footer {
     width: min(100% - 28px, 1180px);
   }
 
+  .site-nav {
+    gap: 8px;
+    padding: 10px 0;
+  }
+
   .brand {
     gap: 8px;
     padding: 6px 10px 6px 6px;
@@ -1799,7 +1817,27 @@ footer {
   }
 
   .hero-title {
-    font-size: clamp(2.45rem, 12vw, 4rem);
+    font-size: clamp(2.35rem, 12vw, 3.8rem);
+  }
+
+  .hero-copy {
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .page-hero {
+    margin-top: 12px;
+    padding: 34px 0 26px;
+  }
+
+  .page-actions {
+    margin-bottom: 14px;
+  }
+
+  .back-home {
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
   }
 
   .entry-hero .hero-inner {
@@ -1812,11 +1850,17 @@ footer {
   }
 
   .portal-grid {
+    width: min(100% - 28px, 1180px);
+    margin-top: -18px;
     grid-template-columns: 1fr;
   }
 
   .hero-inner {
-    padding-bottom: 650px;
+    padding: 48px 0 34px;
+  }
+
+  .entry-hero .hero-inner {
+    padding-bottom: 52px;
   }
 
   .film-placeholder {
@@ -1831,7 +1875,40 @@ footer {
 
   .quick-dept-nav {
     position: static;
+    flex-wrap: wrap;
+    overflow-x: visible;
     border-radius: 8px;
+  }
+
+  .quick-dept-nav a {
+    flex: 1 1 100%;
+    min-height: 36px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+  }
+
+  .department-detail {
+    content-visibility: visible;
+    contain-intrinsic-size: auto;
+    padding: 18px;
+  }
+
+  .detail-copy h3,
+  .org-body h3 {
+    font-size: clamp(1.65rem, 9vw, 2.35rem);
+  }
+
+  .detail-copy p,
+  .org-body p,
+  .org-section-list p,
+  .page-hero p {
+    line-height: 1.72;
+  }
+
+  .org-dept-grid section,
+  .info-card,
+  .mini-join-card {
+    min-height: auto;
   }
 
   .filmstrip {
@@ -1844,16 +1921,34 @@ footer {
   }
 
   .photo-carousel {
-    --slide-width: 76%;
+    --slide-width: 78%;
+  }
+
+  .organization-carousel {
+    --slide-width: 84%;
   }
 
   .organization-carousel .carousel-track {
-    min-height: 252px;
+    min-height: 238px;
   }
 
   .carousel-track {
-    padding-top: 46px;
-    padding-bottom: 46px;
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+
+  .org-text-slide {
+    padding: 18px 14px;
+    gap: 9px;
+  }
+
+  .org-text-slide strong {
+    font-size: 1.22rem;
+  }
+
+  .org-text-slide span {
+    line-height: 1.58;
+    font-size: 0.92rem;
   }
 
   .slide {
@@ -1877,18 +1972,42 @@ footer {
   }
 
   .join-org-card {
-    grid-template-columns: 118px minmax(0, 1fr);
-    padding: 12px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
   }
 
   .org-join-mini {
-    grid-template-columns: 96px minmax(0, 1fr);
-    padding: 12px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
   }
 
   .org-join-mini img,
   .org-mini-placeholder {
-    width: 96px;
+    width: 132px;
+    justify-self: center;
+  }
+
+  .join-qr,
+  .join-placeholder {
+    width: 132px;
+    justify-self: center;
+  }
+
+  .join-info,
+  .org-join-mini > div {
+    text-align: center;
+  }
+
+  .join-info strong,
+  .org-join-mini strong {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .join-tags {
+    justify-content: center;
   }
 
   .team-carousel .carousel-track {
@@ -1896,33 +2015,46 @@ footer {
   }
 
   .team-join-card {
-    grid-template-columns: 104px minmax(0, 1fr);
-    padding: 12px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
   }
 
   .team-join-card img {
-    width: 104px;
+    width: 132px;
+    justify-self: center;
   }
 
   .team-join-mini-list .org-join-mini {
-    grid-template-columns: 118px minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
 
   .team-join-mini-list .org-join-mini img {
-    width: 118px;
+    width: 132px;
   }
 
-  .join-qr,
-  .join-placeholder {
-    width: 118px;
+  .qr-box.compact {
+    width: 100%;
+    max-width: 280px;
+    justify-self: center;
   }
 
   .nav-links {
     width: 100%;
+    flex-wrap: wrap;
+    overflow-x: visible;
     border-radius: 8px;
+    gap: 6px;
   }
 
   .nav-links a {
-    padding-inline: 13px;
+    flex: 1 1 calc(50% - 6px);
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 0.86rem;
+  }
+
+  .nav-links a:last-child:nth-child(odd) {
+    flex-basis: 100%;
   }
 }
